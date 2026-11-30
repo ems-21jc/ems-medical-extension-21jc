@@ -428,6 +428,86 @@ function tryInjectDates() {
     const input = findInputByLabel(field.label);
     if (input) injectButton(input, field.format, field.label);
   }
+  injectDDSStatus();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Don du sang - disponibilité (toutes les 20h)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function computeDDSEligibility(dateStr) {
+  if (!dateStr || dateStr.trim() === "") return null;
+  const m = dateStr.match(/(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
+  if (!m) return null;
+  const [, dd, mm, yyyy, hh, min] = m;
+  const ddsDate = new Date(yyyy, mm - 1, dd, hh, min);
+  const now = new Date();
+  const diffMs = now.getTime() - ddsDate.getTime();
+  const diffHours = diffMs / (1000 * 60 * 60);
+
+  if (diffHours >= 20) {
+    return { available: true, text: "dispo", color: "#27ae60" };
+  }
+  const remainingHours = 20 - diffHours;
+  const h = Math.floor(remainingHours);
+  const minRem = Math.floor((remainingHours - h) * 60);
+  return {
+    available: false,
+    text: `dispo dans ${h}h ${minRem}min`,
+    color: "#e74c3c",
+  };
+}
+
+function injectDDSStatus() {
+  // Chercher la div qui contient l'icône goutte + la date du don de sang
+  // Structure : <div class="MuiBox-root css-j0ozid"><svg class="fa-droplet">...</svg>28/11/2026 11:04</div>
+  let dateDiv = null;
+
+  // Part de l'icône goutte pour trouver le div parent contenant la date
+  for (const svg of document.querySelectorAll(".fa-droplet")) {
+    const div = svg.closest("div");
+    if (!div) continue;
+    const dateMatch = (div.textContent || "").match(
+      /(\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2})/,
+    );
+    if (dateMatch) {
+      dateDiv = div;
+      break;
+    }
+  }
+
+  if (!dateDiv) return;
+
+  // Marque comme initié
+  if (dateDiv.dataset.ddsStatusInited === "1") return;
+  dateDiv.dataset.ddsStatusInited = "1";
+
+  const getStatusValue = () => {
+    const m = dateDiv.textContent.match(/(\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2})/);
+    return m ? m[1] : "";
+  };
+
+  const updateStatus = () => {
+    const value = getStatusValue();
+    const status = computeDDSEligibility(value);
+    if (!status) return;
+
+    const old = dateDiv.querySelector(".med-dds-status");
+    if (old) old.remove();
+
+    const span = document.createElement("span");
+    span.className = `med-dds-status med-dds-status--${
+      status.available ? "dispo" : "indispo"
+    }`;
+    span.textContent = ` ${status.text}`;
+    span.style.cssText = `color:${status.color};font-size:11px;margin-left:6px;font-weight:600;`;
+
+    // Insère à la fin de la div (après l'icône et la date)
+    dateDiv.appendChild(span);
+  };
+
+  updateStatus();
+  setInterval(updateStatus, 60000);
 }
 
 // ════════════════════════════════════════════════════════════════════════════
