@@ -8,6 +8,21 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-11-30
+
+### Ajouté
+- Historique des patients : sauvegarde automatique de chaque patient sélectionné dans le champ « Trouver un patient », avec sidebar de ré-sélection (bouton « Sélectionner » pour ré-injecter l'ID et valider, bouton « ✕ » pour supprimer, bouton « Tout effacer »).
+- Badge de disponibilité du don du sang : `dispo` en vert quand 20h se sont écoulées depuis le dernier don, ou `dispo dans Xh Ymin` en rouge sinon, affiché à côté de la date du don de sang dans le bloc de détail du rapport.
+- Bouton « Historique » avec logo SVG d'horloge à côté du champ « Trouver un patient ».
+
+### Changé
+- Tous les boutons de l'extension partagent désormais le même style : fond sombre translucide, bordure `#4c6875`, texte `#e0e0e0`, hover avec fond bleu léger et bordure `#78b0ca`.
+- Le bouton « Randomiser groupe sanguin » et le bouton « VC » passent au format carré 38×38px (icône seule).
+
+### Corrigé
+- Le style du bouton VC s'adapte maintenant à la page (carré 38×38px, icône centrée).
+- Le style du bouton Groupe Sanguin s'adapte maintenant à la page (carré 38×38px, icône centrée).
+
 ## [0.16.0] - 2026-10-18
 
 ### Ajouté
