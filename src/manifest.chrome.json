@@ -34,7 +34,8 @@
         "dateFieldCompletion.js",
         "medicalFileCompletion.js",
         "bodyZoneCompletion.js",
-        "medicalCheckupCompletion.js"
+        "medicalCheckupCompletion.js",
+        "patientHistoryCompletion.js"
       ],
       "css": [
         "content.css"

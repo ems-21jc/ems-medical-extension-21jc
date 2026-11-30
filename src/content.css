@@ -40,36 +40,136 @@
   color: #27ae60;
 }
 
+/* ── Surcharge style VM / DDS Maintenant (thème sombre cohérent) ── */
+.med-now-btn--vm,
+.med-now-btn--dds {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: auto !important;
+  min-width: 110px !important;
+  padding: 8px 12px !important;
+  margin: 6px 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #e0e0e0 !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid #4c6875 !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  height: auto !important;
+}
+.med-now-btn--vm:hover,
+.med-now-btn--dds:hover {
+  background: rgba(120, 176, 202, 0.15) !important;
+  border-color: #78b0ca !important;
+  color: #78b0ca !important;
+}
+
 /* ── Randomizer Groupe Sanguin ─────────────────────────────────────────── */
 .med-blood-rnd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  color: #fff;
-  background: #212121;
-  border: 1px solid #4c6875;
-  border-radius: 8px;
-  cursor: pointer;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  color: #e0e0e0 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid #4c6875 !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
   transition:
-    background 0.15s ease,
-    transform 0.1s ease;
-  flex-shrink: 0;
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  flex-shrink: 0 !important;
 }
 .med-blood-rnd:hover {
-  background: #2d2d2d;
+  background: rgba(120, 176, 202, 0.15) !important;
+  border-color: #78b0ca !important;
+  color: #78b0ca !important;
 }
 .med-blood-rnd:active {
-  background: #1a1a1a;
-  transform: scale(0.94);
+  transform: scale(0.96) !important;
+}
+.med-blood-rnd svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
+}
+.med-blood-rnd:active {
+  transform: scale(0.96);
+}
+
+/* ── Surcharge style VC (visite contrôle) ── */
+.med-now-btn--vc {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  color: #e0e0e0 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid #4c6875 !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  flex-shrink: 0 !important;
+  margin-left: 0 !important;
+}
+.med-now-btn--vc:hover {
+  background: rgba(120, 176, 202, 0.15) !important;
+  border-color: #78b0ca !important;
+  color: #78b0ca !important;
+}
+.med-now-btn--vc:active {
+  transform: scale(0.96) !important;
+}
+.med-now-btn--vc svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
 }
 
 .med-now-btn--error {
   background: #3d1e1e;
   border-color: #c0392b;
   color: #e74c3c;
+}
+
+/* ── Statut disponibilité don du sang ── */
+.med-dds-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  margin-left: 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid;
+  opacity: 0.95;
+}
+.med-dds-status--dispo {
+  color: #27ae60;
+  background: rgba(39, 174, 96, 0.12);
+  border-color: rgba(39, 174, 96, 0.35);
+}
+.med-dds-status--indispo {
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.12);
+  border-color: rgba(231, 76, 60, 0.35);
 }
 
 /* ── Chips "Infos ok" / "Infos pas ok" - coloration ─────────────────────── */
@@ -868,6 +968,243 @@
 .bz-btn--inject:disabled {
   opacity: 0.35;
   cursor: default;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════════
+   Patient History - patientHistoryCompletion.js
+   ════════════════════════════════════════════════════════════════════════════════ */
+
+/* ---- Bouton déclencheur Historique (logo) ---- */
+
+.ph-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-left: 6px;
+  padding: 0;
+  color: #e0e0e0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #4c6875;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  flex-shrink: 0;
+}
+.ph-trigger-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.ph-trigger-btn:hover {
+  background: rgba(120, 176, 202, 0.15);
+  border-color: #78b0ca;
+  color: #78b0ca;
+}
+
+/* ---- Sidebar Historique ---- */
+
+.ph-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 420px;
+  max-width: 95vw;
+  background: #161616;
+  border-left: 1px solid #2a2a2a;
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.7);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+.ph-sidebar--open {
+  transform: translateX(0);
+}
+
+/* Header sidebar */
+
+.ph-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid #252525;
+  flex-shrink: 0;
+  background: #1a1a1a;
+}
+
+.ph-title {
+  color: #e0e0e0;
+  font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ph-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  color: #888;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.ph-close-btn:hover {
+  color: #e0e0e0;
+  background: #252525;
+  border-color: #3a3a3a;
+}
+
+/* Liste sidebar */
+
+.ph-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ph-list::-webkit-scrollbar { width: 4px; }
+.ph-list::-webkit-scrollbar-track { background: transparent; }
+.ph-list::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+.ph-empty-msg {
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+  padding: 12px 4px;
+  text-align: center;
+}
+
+/* Item sidebar */
+
+.ph-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  gap: 10px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.ph-item:hover {
+  background: #242424;
+  border-color: #3a3a3a;
+}
+
+.ph-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ph-item-label {
+  color: #e0e0e0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ph-item-id {
+  color: #78b0ca;
+  font-size: 11px;
+  font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  white-space: nowrap;
+}
+
+.ph-item-btns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Boutons sidebar */
+
+.ph-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    opacity 0.15s ease;
+  white-space: nowrap;
+}
+.ph-btn:hover { opacity: 0.9; }
+
+.ph-btn--select {
+  background: #2979ff;
+  color: #fff;
+}
+.ph-btn--select:hover { background: #1c6ae4; }
+
+.ph-btn--remove {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: #2d1e1e;
+  border: 1px solid #4c3d3d;
+  color: #e74c3c;
+  font-size: 14px;
+}
+.ph-btn--remove:hover { background: #3d1e1e; border-color: #c0392b; color: #fff; }
+
+.ph-btn--clear {
+  background: #2d1e1e;
+  color: #e74c3c;
+  border: 1px solid #4c3d3d;
+}
+.ph-btn--clear:hover { background: #3d1e1e; border-color: #c0392b; color: #fff; }
+
+.ph-btn--cancel {
+  background: #1e1e1e;
+  color: #888;
+  border: 1px solid #2a2a2a;
+}
+.ph-btn--cancel:hover { background: #252525; color: #e0e0e0; border-color: #3a3a3a; }
+
+/* Actions sidebar */
+
+.ph-actions {
+  display: flex;
+  gap: 8px;
+  padding: 14px 20px;
+  flex-shrink: 0;
+  border-top: 1px solid #252525;
+  background: #1a1a1a;
 }
 
 /* ---- Bouton VC - vue detail rapport medical ---- */
